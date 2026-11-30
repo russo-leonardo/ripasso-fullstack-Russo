@@ -1,0 +1,13 @@
+@if (errore()) {
+    <p>{{errore()}}</p>
+} @else if (prodotto(); as p) {
+    <div class="card">
+    <h2>{{p.nome}}</h2>
+    <p>Prezzo: {{p.prezzo | currency: 'EUR'}}</p>
+    <p>Prezzo Ivato: {{p.prezzo_ivato | currency: 'EUR'}}</p>
+    <a routerLink="/Pippo">Torna alla lista</a>
+    
+    </div>
+} @else {
+    <p>caricamento...</p>
+}
