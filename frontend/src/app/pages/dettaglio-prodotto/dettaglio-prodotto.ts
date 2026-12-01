@@ -4,6 +4,7 @@ import { RouterLink } from '@angular/router';
 import { ProdottoService } from '../../services/prodotto-service';
 import { Prodotto } from '../../prodotto';
 import { ActivatedRoute } from '@angular/router';
+import { CartService } from '../../services/cart-service';
 
 @Component({
   imports: [RouterLink, CurrencyPipe],
@@ -14,6 +15,7 @@ import { ActivatedRoute } from '@angular/router';
 export class DettaglioProdotto implements OnInit {
   private route = inject(ActivatedRoute);
   private service = inject(ProdottoService);
+  cart = inject(CartService);
   prodotto = signal<Prodotto | null>(null);
   errore = signal('');
 
